@@ -1,0 +1,409 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Login</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    *{
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    
+    }
+    
+    
+    .form{
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+    }
+    
+      
+
+    
+ 
+  </style>
+</head>
+
+<body>
+
+  <form action="{{url_for('login')}}" method="post" class="form" >
+  <div class="box">
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Login to your account</p>
+
+      <div class="field">
+        <span><i class="fa-solid fa-user"></i></span>
+        <input type="text" name="username" placeholder="Username" required />
+      </div>
+      <div class="field">
+        <span><i class="fa-solid fa-lock"></i></span>
+        <input type="password" name="userpassword" placeholder="Password" required />
+      </div>
+      <button type="submit"> Login</button>
+    </form>
+
+    <p>No account? <a href="{{url_for('register')}}">Register here</a></p>
+  </div>
+
+</body>
+
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+
+  <style>
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #0a0a0f;
+      --card: #111118;
+      --card-border: #1e1e2e;
+      --pink: #ff2d78;
+      --cyan: #00e5ff;
+      --purple: #a855f7;
+      --yellow: #ffe033;
+      --green: #00f5a0;
+      --text: #f0eeff;
+      --muted: #6b6b8a;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Animated gradient blobs */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.18;
+      pointer-events: none;
+      animation: drift 8s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 500px; height: 500px; background: var(--pink);   top: -120px; left: -100px; animation-delay: 0s; }
+    .blob-2 { width: 400px; height: 400px; background: var(--cyan);   bottom: -80px; right: -80px; animation-delay: -3s; }
+    .blob-3 { width: 300px; height: 300px; background: var(--purple); top: 40%; left: 55%; animation-delay: -5s; }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(40px, 30px) scale(1.08); }
+    }
+
+    /* Grid overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .card {
+      background: rgba(17, 17, 24, 0.85);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 48px 44px 44px;
+      width: 420px;
+      position: relative;
+      backdrop-filter: blur(24px);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.04) inset,
+        0 32px 80px rgba(0,0,0,0.6);
+      animation: popIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(30px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Rainbow top border */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: 20px 20px 0 0;
+      background: linear-gradient(90deg, var(--pink), var(--purple), var(--cyan), var(--green), var(--yellow), var(--pink));
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0%   { background-position: 0% 0%; }
+      100% { background-position: 200% 0%; }
+    }
+
+    /* Logo mark */
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 28px;
+      animation: fadeUp 0.6s 0.1s both;
+    }
+
+    .logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 0 24px rgba(168,85,247,0.5), 0 0 60px rgba(255,45,120,0.2);
+    }
+
+    .heading {
+      text-align: center;
+      margin-bottom: 6px;
+      animation: fadeUp 0.6s 0.15s both;
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    h2 span {
+      background: linear-gradient(90deg, var(--pink), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 300;
+      letter-spacing: 0.03em;
+      margin-bottom: 36px;
+      animation: fadeUp 0.6s 0.20s both;
+    }
+
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field {
+      position: relative;
+      animation: fadeUp 0.6s both;
+    }
+    .field:nth-child(1) { animation-delay: 0.25s; }
+    .field:nth-child(2) { animation-delay: 0.31s; }
+
+    .field-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.85rem;
+      color: var(--muted);
+      pointer-events: none;
+      transition: color 0.25s;
+      z-index: 1;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 14px 16px 14px 44px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+    }
+
+    .field input::placeholder { color: var(--muted); }
+
+    .field:nth-child(1) input:focus {
+      border-color: var(--pink);
+      background: rgba(255,45,120,0.06);
+      box-shadow: 0 0 0 3px rgba(255,45,120,0.12), 0 0 20px rgba(255,45,120,0.08);
+    }
+
+    .field:nth-child(2) input:focus {
+      border-color: var(--cyan);
+      background: rgba(0,229,255,0.05);
+      box-shadow: 0 0 0 3px rgba(0,229,255,0.12), 0 0 20px rgba(0,229,255,0.08);
+    }
+
+    .field:nth-child(1):focus-within .field-icon { color: var(--pink); }
+    .field:nth-child(2):focus-within .field-icon { color: var(--cyan); }
+
+    button[type="submit"] {
+      margin-top: 6px;
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 50%, var(--cyan) 100%);
+      background-size: 200% 200%;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background-position 0.4s;
+      box-shadow: 0 4px 24px rgba(255,45,120,0.35), 0 0 40px rgba(168,85,247,0.2);
+      animation: fadeUp 0.6s 0.37s both;
+    }
+
+    button[type="submit"]:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(255,45,120,0.45), 0 0 60px rgba(0,229,255,0.2);
+    }
+
+    button[type="submit"]:active { transform: translateY(0); }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0 0;
+      animation: fadeUp 0.6s 0.42s both;
+    }
+    .divider-line { flex: 1; height: 1px; background: rgba(255,255,255,0.07); }
+    .divider-text { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em; }
+
+    .register-link {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      animation: fadeUp 0.6s 0.46s both;
+    }
+
+    .register-link a {
+      font-weight: 500;
+      text-decoration: none;
+      background: linear-gradient(90deg, var(--yellow), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      transition: opacity 0.2s;
+    }
+    .register-link a:hover { opacity: 0.8; }
+
+    /* Floating badges */
+    .badge {
+      position: absolute;
+      font-size: 0.65rem;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      pointer-events: none;
+      animation: float 4s ease-in-out infinite;
+    }
+    .badge-1 {
+      top: -14px; right: 28px;
+      background: rgba(255,45,120,0.15);
+      border: 1px solid rgba(255,45,120,0.3);
+      color: var(--pink);
+      animation-delay: 0s;
+    }
+    .badge-2 {
+      bottom: 60px; left: -18px;
+      background: rgba(0,229,255,0.10);
+      border: 1px solid rgba(0,229,255,0.25);
+      color: var(--cyan);
+      animation-delay: -2s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-6px); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+  
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="card">
+    <!-- <div class="badge badge-1">✦ Secure</div> -->
+    <!-- <div class="badge badge-2">⚡ Fast</div> -->
+
+    <div class="logo-wrap">
+      <div class="logo">⚡</div>
+    </div>
+
+    <div class="heading">
+      <h2>Welcome <span>Back</span></h2>
+    </div>
+    <p class="subtitle">Login to your account to continue</p>
+
+    <form action="{{url_for('login')}}" method="post" class="form">
+      <div class="field">
+        <input type="text" name="username" placeholder="Username" required />
+        <i class="fa-solid fa-user field-icon"></i>
+      </div>
+      <div class="field">
+        <input type="password" name="userpassword" placeholder="Password" required />
+        <i class="fa-solid fa-lock field-icon"></i>
+      </div>
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-text">or</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <p class="register-link">No account? <a href="{{url_for('register')}}">Register here</a></p>
+  </div>
+</body>
+
+</html>

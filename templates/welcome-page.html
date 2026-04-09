@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+body{
+    margin:0;
+    padding:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #02192d, #011516);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.wel{
+    background:rgb(27, 45, 77);
+    padding:40px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    transition: all 0.6s ease;
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:5px;
+    background:#262c32;
+    cursor:pointer;
+     transition: all 0.6s ease;
+}
+
+button a{
+    text-decoration:none;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+</style>
+</head>
+
+<body>
+    <form action="#">
+        <div class="wel">
+        <button><a href="{{url_for('register')}}">RIGISTER</a></button>
+        <button><a href="{{url_for('login')}}">LOGIN</a></button>
+        </div>
+
+
+    </form>
+</body>
+</html>

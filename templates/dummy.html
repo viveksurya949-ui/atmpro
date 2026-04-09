@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>jinja syntax</center>
+    <b>your age is : {{age}}</b>
+   {#
+    {%if age >=18 %}
+    {%if age %2==0 %}
+     <b><p style="color: blue;">your are  eligible with extra coupon </p></b>
+     {% elif  age < 50 %}
+     <b><p style="color: blue;">your are  eligible</p></b>
+    {%else%}
+     <b><p style="color: blue;">your are  eligible with extra coupon</p></b>
+     {% endif %}
+     {%else%}
+     <b><p style="color: blue;">your are  not eligible</p></b>
+     {% endif %}
+    #}
+    {% for i in users %}
+    <p>{{i}}</p>
+    <p>amount:{{users[i]['amount']}}</p>
+    {{% endfor %}}
+
+
+</body>
+</html>

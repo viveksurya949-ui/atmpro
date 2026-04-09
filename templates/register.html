@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Create Account — Aurum</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: sans-serif;
+      background: #07090f;
+      color: #e8e6e1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: #0d1117;
+      border: 1px solid #ffffff0d;
+      border-radius: 14px;
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .card h1 {
+      color: #e8c97a;
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: #8a8a9a;
+      font-size: 13px;
+      margin-bottom: 32px;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #8a8a9a;
+      margin-bottom: 8px;
+    }
+
+    .field {
+      display: flex;
+      align-items: center;
+      background: #111827;
+      border: 1px solid #ffffff12;
+      border-radius: 8px;
+      padding: 0 14px;
+      margin-bottom: 20px;
+      transition: border .2s;
+    }
+
+    .field:focus-within { border-color: #c9a84c66; }
+
+    .field span {
+      color: #c9a84c;
+      font-size: 15px;
+      margin-right: 10px;
+    }
+
+    .field input {
+      flex: 1;
+      background: none;
+      border: none;
+      outline: none;
+      color: #e8e6e1;
+      font-size: 14px;
+      padding: 13px 0;
+    }
+
+    .field input::placeholder { color: #ffffff25; }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      background: #c9a84c;
+      color: #07090f;
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      margin-top: 8px;
+      transition: all .2s;
+      box-shadow: 0 0 20px #c9a84c40;
+    }
+
+    .btn:hover {
+      background: #e8c97a;
+      transform: translateY(-1px);
+      box-shadow: 0 0 30px #c9a84c60;
+    }
+
+    .btn:active { transform: translateY(0); }
+
+    .login {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 13px;
+      color: #8a8a9a;
+    }
+
+    .login a {
+      color: #e8c97a;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .login a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+<form action="" method="post">
+  <div class="card">
+    <h1>⬡ Create Account</h1>
+    <p>Fill in the details to register</p>
+
+    <label>Username</label>
+    <div class="field">
+      <span>◈</span>
+      <input type="text" placeholder="Enter username"  name="username"/>
+    </div>
+
+    <label>Email</label>
+    <div class="field">
+      <span>@</span>
+      <input type="email" placeholder="Enter email"  name="useremail"/>
+    </div>
+
+    <label>PIN Number</label>
+    <div class="field">
+      <span>⬡</span>
+      <input type="text" placeholder="4-digit PIN"  name="userpinno" />
+    </div>
+     <label>Password</label>
+    <div class="field">
+      <span>⬡</span>
+      <input type="password" placeholder="4-digit PIN"  name="userpassword" />
+    </div>
+
+    <label>Phone Number</label>
+    <div class="field">
+      <span>✆</span>
+      <input type="tel" placeholder="Enter phone number" name="userphone" />
+    </div>
+
+    <button class="btn" ><a href="#">Submit</a></button>
+
+    <p class="login">Already have an account? <a href="{{url_for('login')}}">Log in</a></p>
+  </div>
+  </form>
+
+</body>
+</html>

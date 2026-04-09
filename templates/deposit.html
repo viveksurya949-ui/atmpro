@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Deposit — Aurum</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: sans-serif;
+      background: #07090f;
+      color: #e8e6e1;
+      min-height: 100vh;
+      /* display: flex; */
+      align-items: center;
+      justify-content: center;
+    } 
+    form{
+      margin: 5%;
+      /* height: 100%; */
+      display: grid;
+      /* align-items: center; */
+      justify-content: center;
+    } 
+
+    .card {
+      background: #0d1117;
+      border: 1px solid #ffffff0d;
+      border-radius: 14px;
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .card h1 {
+      color: #e8c97a;
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: #8a8a9a;
+      font-size: 13px;
+      margin-bottom: 32px;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #8a8a9a;
+      margin-bottom: 8px;
+    }
+
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      background: #111827;
+      border: 1px solid #ffffff12;
+      border-radius: 8px;
+      padding: 0 14px;
+      margin-bottom: 28px;
+      transition: border .2s;
+    }
+
+    .input-wrap:focus-within {
+      border-color: #c9a84c66;
+    }
+
+    .input-wrap span {
+      color: #c9a84c;
+      font-size: 16px;
+      font-weight: 700;
+      margin-right: 8px;
+    }
+
+    .input-wrap input {
+      flex: 1;
+      background: none;
+      border: none;
+      outline: none;
+      color: #e8e6e1;
+      font-size: 20px;
+      font-weight: 600;
+      padding: 14px 0;
+    }
+
+    .input-wrap input::placeholder {
+      color: #ffffff20;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      background: #c9a84c;
+      color: #07090f;
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      transition: all .2s;
+      box-shadow: 0 0 20px #c9a84c40;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background: #e8c97a;
+      transform: translateY(-1px);
+      box-shadow: 0 0 30px #c9a84c60;
+    }
+
+    .btn:active { transform: translateY(0); }
+  </style>
+</head>
+<body>
+  
+    <nav>
+        
+        <a href="#" class="logo">⬡ Aurum</a>
+        {{request.cookies.get('user')}}
+    
+        <ul>
+            <li><a href="{{url_for('deposit')}}" class="active">⬇ Deposit</a></li>
+            <li><a href="{{url_for('withdraw')}}">⬆ Withdraw</a></li>
+            <div class="sep"></div>
+            <li><a href="{{url_for('balance')}}">◈ Balance</a></li>
+            <li><a href="{{url_for('userstatement')}}">≡ Statement</a></li>
+        </ul>
+        <a href="{{url_for('userlogout')}}" class="out">⏻ Logout</a>
+    </nav>
+  
+<form action="{{url_for('deposit')}}" method="post">
+  <div class="card">
+    <h1>⬇ Deposit</h1>
+    <p>Enter the amount you want to deposit</p>
+    <div class="input-wrap">
+      <span>₹</span>
+      <input type="number" placeholder="0.00" min="0" name="deposit_amount" />
+    </div>
+
+    <button type="submit" class="btn">✓ Done</button>
+  </div>
+  </form>
+
+</body>
+</html>

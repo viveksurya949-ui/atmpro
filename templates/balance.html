@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Balance — Aurum</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+  <style>
+    /* * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box; 
+    } */
+
+    body {
+      font-family: sans-serif;
+      /* background: #07090f; */
+      color: #e8e6e1;
+      min-height: 100vh;
+      /* display: flex; */
+      align-items: center;
+      justify-content: center;
+    }
+
+    form {
+    
+  display: grid;
+  justify-content: center;
+  align-content: start;
+  min-height: 100vh;
+  padding: 40px 16px;
+
+    }
+
+    .card {
+      background: #0d1117;
+      border: 1px solid #ffffff0d;
+      border-radius: 14px;
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .user-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #c9a84c22;
+      border: 1px solid #c9a84c44;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #c9a84c;
+    }
+
+    .username {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .usertag {
+      font-size: 12px;
+      color: #8a8a9a;
+    }
+
+    .label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #8a8a9a;
+      margin-bottom: 10px;
+    }
+
+    .amount {
+      font-size: 48px;
+      font-weight: 700;
+      color: #c9a84c;
+      letter-spacing: -1px;
+      margin-bottom: 6px;
+    }
+
+    .sub {
+      font-size: 13px;
+      color: #8a8a9a;
+      margin-bottom: 36px;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #ffffff0d;
+      margin-bottom: 28px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      border: none;
+      transition: all .2s;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+    }
+
+    .btn-primary {
+      background: #c9a84c;
+      color: #07090f;
+      box-shadow: 0 0 18px #c9a84c30;
+    }
+
+    .btn-primary:hover {
+      background: #e8c97a;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #c9a84c;
+      border: 1px solid #c9a84c44;
+    }
+
+    .btn-outline:hover {
+      border-color: #c9a84c99;
+      background: #c9a84c0d;
+    }
+
+    .btn-logout {
+      display: block;
+      width: 100%;
+      padding: 11px;
+      background: transparent;
+      color: #8a8a9a;
+      border: 1px solid #ffffff10;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all .2s;
+      margin-top: 12px;
+    }
+
+    .btn-logout:hover {
+      color: #e8e6e1;
+      border-color: #ffffff30;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+
+    <a href="#" class="logo">⬡ Aurum</a>
+    {{request.cookies.get('user')}}
+
+    <ul>
+      <li><a href="{{url_for('deposit')}}" class="active">⬇ Deposit</a></li>
+      <li><a href="{{url_for('withdraw')}}">⬆ Withdraw</a></li>
+      <div class="sep"></div>
+      <li><a href="{{url_for('balance')}}">◈ Balance</a></li>
+      <li><a href="{{url_for('userstatement')}}">≡ Statement</a></li>
+    </ul>
+    <a href="{{url_for('userlogout')}}" class="out">⏻ Logout</a>
+  </nav>
+  <form action="#">
+  <div class="card">
+
+    <div class="user-row">
+
+      <div>
+        <div class="username">{{ username }}</div>
+        <div class="usertag">Account holder</div>
+      </div>
+    </div>
+
+    <div class="label">Available Balance</div>
+    <div class="amount">₹ {{ balance_amount }}</div>
+    <div class="sub">Last updated just now</div>
+
+    
+
+    <div class="actions">
+      <a href="{{url_for('deposit')}}" class="btn btn-primary">+ Deposit</a>
+      <a href="{{url_for('withdraw')}}" class="btn btn-outline">- Withdraw</a>
+    </div>
+
+    <a href="{{url_for('dashboard')}}" class="btn-logout">Back</a>
+
+  </div>
+  </form>
+</body>
+
+</html>

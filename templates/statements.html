@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Statement</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: sans-serif;
+      background: #07090f;
+      color: #e8e6e1;
+      min-height: 100vh;
+      padding: 40px 20px 100px;
+    }
+
+    h1 { color: #e8c97a; font-size: 20px; margin-bottom: 6px; }
+    /* .sub { color: #8a8a9a; font-size: 13px; margin-bottom: 36px; } */
+
+    .section { margin-bottom: 32px; }
+
+    .section h2 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .deposit h2  { color: #4caf82; }
+    .withdraw h2 { color: #e05c5c; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #0d1117;
+      border: 1px solid #ffffff0d;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th {
+      padding: 10px 16px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #8a8a9a;
+      text-align: left;
+      border-bottom: 1px solid #ffffff0d;
+    }
+
+    th:last-child { text-align: right; }
+
+    td {
+      padding: 12px 16px;
+      font-size: 14px;
+      border-bottom: 1px solid #ffffff0d;
+    }
+
+    td:last-child { text-align: right; font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #ffffff03; }
+
+    .deposit  td:last-child { color: #4caf82; }
+    .withdraw td:last-child { color: #e05c5c; }
+
+    footer {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      padding: 20px 24px;
+      background: linear-gradient(to top, #07090f 60%, transparent);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      padding: 11px 30px;
+      background: #c9a84c;
+      color: #07090f;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 8px;
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      transition: all .2s;
+      box-shadow: 0 0 20px #c9a84c40;
+    }
+
+    .btn:hover { background: #e8c97a; transform: translateY(-1px); }
+  </style>
+</head>
+<body>
+
+  <h1>≡ Account Statement</h1>
+  
+
+  <!-- DEPOSIT TABLE -->
+  <div class="section deposit">
+    <h2> Deposit Statement</h2>
+    <table>
+      <thead>
+        <tr><th>Amount</th><th>Date</th></tr>
+      </thead>
+      <tbody>
+        {% for i in deposit_userstatements %}
+        <tr>
+          <td>{{i[0]}}</td>
+          <td>{{i[1]}}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- WITHDRAW TABLE -->
+  <div class="section withdraw">
+    <h2>Withdraw Statement</h2>
+    <table>
+      <thead>
+        <tr><th>Amount</th><th>Date</th></tr>
+      </thead>
+      <tbody>
+        {% for j in withdraw_userstatements %}
+        <tr>
+          <td>{{j[0]}}</td>
+          <td>{{j[1]}}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    <a href="#" class="btn">✓ Done</a>
+  </footer>
+
+</body>
+</html>
